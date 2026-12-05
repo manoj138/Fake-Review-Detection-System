@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Sparkles, Menu, X, ArrowRight } from 'lucide-react';
+import { Shield, Menu, X, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useAuth } from '../../context/AuthContext';
+import { cn } from '../../utils/cn';
 
 export function LandingNavbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -10,9 +11,7 @@ export function LandingNavbar() {
   const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -27,43 +26,37 @@ export function LandingNavbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+      className={cn(
+        'fixed top-0 left-0 right-0 z-40 transition-all duration-150',
         scrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-brand-border shadow-xs py-3'
+          ? 'bg-white/95 backdrop-blur-md border-b border-brand-border shadow-subtle py-3'
           : 'bg-transparent py-5'
-      }`}
+      )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#635BFF] to-[#8B5CF6] flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center shadow-subtle group-hover:bg-brand-primaryHover transition-colors">
             <Shield className="w-5 h-5 text-white" />
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-extrabold text-lg tracking-tight text-brand-dark">
+            <span className="font-extrabold font-display text-lg tracking-tight text-brand-dark">
               ReviewGuard
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-violet-100 text-[#8B5CF6] border border-violet-200">
+            <span className="text-[10px] font-bold font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-teal-50 text-brand-ai border border-teal-200">
               AI
             </span>
           </div>
         </Link>
 
-        {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8 text-xs font-semibold text-brand-muted">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="hover:text-brand-dark transition-colors"
-            >
+            <a key={link.label} href={link.href} className="hover:text-brand-dark transition-colors">
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* Auth CTAs */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2.5">
           {isAuthenticated ? (
             <Link to="/dashboard">
               <Button variant="primary" size="sm" icon={ArrowRight} iconPosition="right">
@@ -86,26 +79,26 @@ export function LandingNavbar() {
           )}
         </div>
 
-        {/* Mobile Hamburger */}
         <div className="md:hidden flex items-center">
           <button
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-brand-dark hover:bg-slate-100"
+            className="p-2 rounded-lg text-brand-dark hover:bg-brand-surface cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-brand-border px-4 py-4 space-y-3 animate-slide-up">
+        <div className="md:hidden bg-white border-b border-brand-border px-4 py-4 space-y-3 animate-slide-up shadow-card">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-2 text-sm font-semibold text-brand-dark hover:text-[#635BFF]"
+              className="block py-2 text-sm font-semibold text-brand-dark hover:text-brand-primary"
             >
               {link.label}
             </a>
@@ -137,4 +130,4 @@ export function LandingNavbar() {
     </nav>
   );
 }
-
+export default LandingNavbar;

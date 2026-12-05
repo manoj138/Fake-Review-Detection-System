@@ -8,6 +8,7 @@ import {
   Target,
 } from 'lucide-react';
 import { formatNumber } from '../../utils/formatNumber';
+import { cn } from '../../utils/cn';
 
 const ICON_MAP = {
   FileText,
@@ -28,22 +29,10 @@ export function StatCard({
   const IconComponent = ICON_MAP[icon] || FileText;
 
   const accentStyles = {
-    primary: {
-      bg: 'bg-indigo-50 text-[#635BFF]',
-      border: 'border-indigo-100',
-    },
-    success: {
-      bg: 'bg-emerald-50 text-emerald-600',
-      border: 'border-emerald-100',
-    },
-    danger: {
-      bg: 'bg-rose-50 text-rose-600',
-      border: 'border-rose-100',
-    },
-    ai: {
-      bg: 'bg-violet-50 text-[#8B5CF6]',
-      border: 'border-violet-100',
-    },
+    primary: 'bg-blue-50 text-brand-primary border-blue-200',
+    success: 'bg-emerald-50 text-brand-success border-emerald-200',
+    danger: 'bg-red-50 text-brand-danger border-red-200',
+    ai: 'bg-teal-50 text-brand-ai border-teal-200',
   };
 
   const currentAccent = accentStyles[accent] || accentStyles.primary;
@@ -51,24 +40,22 @@ export function StatCard({
 
   return (
     <Card hover className="p-4 sm:p-5 flex flex-col justify-between">
-      <div className="flex items-start justify-between">
-        <div>
-          <span className="text-xs font-medium text-brand-muted uppercase tracking-wider">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider block">
             {title}
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight mt-1.5">
+          <h3 className="text-xl sm:text-2xl font-bold font-display tabular-nums text-brand-dark tracking-tight mt-1.5">
             {displayValue}
           </h3>
         </div>
 
-        <div
-          className={`p-2.5 rounded-xl border ${currentAccent.bg} ${currentAccent.border}`}
-        >
+        <div className={cn('p-2.5 rounded-xl border flex-shrink-0', currentAccent)}>
           <IconComponent className="w-5 h-5" />
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-brand-border/60">
+      <div className="mt-4 pt-3 border-t border-brand-borderLight">
         <MetricDelta
           value={growth}
           isPositive={isPositive}

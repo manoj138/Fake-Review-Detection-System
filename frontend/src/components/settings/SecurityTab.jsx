@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardHeader, CardBody, CardFooter } from '../ui/Card';
-import { Button } from '../ui/Button';
 import { Toggle } from '../ui/Toggle';
+import { PasswordInput, FormActions } from '../forms';
 import { Key } from 'lucide-react';
 import { useToast } from '../../hooks/useToast';
 
@@ -15,12 +15,25 @@ export function SecurityTab({
   onSave,
 }) {
   const [security, setSecurity] = useState(initialSecurity);
+  const [errors, setErrors] = useState({});
   const { showToast } = useToast();
+
+  const validate = () => {
+    const errs = {};
+    if (security.newPassword && security.newPassword.length < 8) {
+      errs.newPassword = 'New password must be at least 8 characters.';
+    }
+    if (security.newPassword && security.newPassword !== security.confirmPassword) {
+      errs.confirmPassword = 'Passwords do not match. Please re-enter.';
+    }
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (security.newPassword && security.newPassword !== security.confirmPassword) {
-      showToast('Passwords do not match. Please re-enter.', 'danger');
+    if (!validate()) {
+      showToast('Please fix the validation errors before saving.', 'danger');
       return;
     }
     if (onSave) {
@@ -42,53 +55,54 @@ export function SecurityTab({
         title="Security & Password"
         subtitle="Manage your session encryption and password requirements"
       />
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <CardBody className="space-y-4">
-          <div className="max-w-md space-y-3">
-            <div>
-              <label className="block text-xs font-medium text-brand-dark mb-1">
-                Current Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                value={security.currentPassword}
-                onChange={(e) =>
-                  setSecurity({ ...security, currentPassword: e.target.value })
-                }
-                className="w-full px-3 py-2 text-xs bg-white border border-brand-border rounded-lg text-brand-dark focus:outline-none focus:ring-1 focus:ring-[#635BFF]"
-              />
-            </div>
+          <div className="max-w-md space-y-4">
+            <PasswordInput
+              id="current-password"
+              label="Current Password"
+              autoComplete="current-password"
+              placeholder="••••••••••••"
+              value={security.currentPassword}
+              onChange={(e) =>
+                setSecurity({ ...security, currentPassword: e.target.value })
+              }
+            />
 
-            <div>
-              <label className="block text-xs font-medium text-brand-dark mb-1">
-                New Password
-              </label>
-              <input
-                type="password"
-                placeholder="Enter at least 8 characters"
-                value={security.newPassword}
-                onChange={(e) =>
-                  setSecurity({ ...security, newPassword: e.target.value })
-                }
-                className="w-full px-3 py-2 text-xs bg-white border border-brand-border rounded-lg text-brand-dark focus:outline-none focus:ring-1 focus:ring-[#635BFF]"
-              />
-            </div>
+            <PasswordInput
+              id="new-password"
+              label="New Password"
+              autoComplete="new-password"
+              placeholder="Enter at least 8 characters"
+              helperText="Use at least 8 characters including a mix of letters and numbers."
+              value={security.newPassword}
+              onChange={(e) => {
+                setSecurity({ ...security, newPassword: e.target.value });
+                if (errors.newPassword) setErrors({ ...errors, newPassword: null });
+              }}
+              error={errors.newPassword}
+            />
 
-            <div>
-              <label className="block text-xs font-medium text-brand-dark mb-1">
-                Confirm New Password
-              </label>
-              <input
-                type="password"
-                placeholder="Re-type new password"
-                value={security.confirmPassword}
-                onChange={(e) =>
-                  setSecurity({ ...security, confirmPassword: e.target.value })
-                }
-                className="w-full px-3 py-2 text-xs bg-white border border-brand-border rounded-lg text-brand-dark focus:outline-none focus:ring-1 focus:ring-[#635BFF]"
-              />
-            </div>
+            <PasswordInput
+              id="confirm-new-password"
+              label="Confirm New Password"
+              autoComplete="new-password"
+              placeholder="Re-type new password"
+              value={security.confirmPassword}
+              onChange={(e) => {
+                setSecurity({ ...security, confirmPassword: e.target.value });
+                if (errors.confirmPassword)
+                  setErrors({ ...errors, confirmPassword: null });
+              }}
+              error={errors.confirmPassword}
+              success={
+                security.confirmPassword &&
+                security.newPassword &&
+                security.confirmPassword === security.newPassword
+                  ? 'Passwords match'
+                  : undefined
+              }
+            />
           </div>
 
           <div className="border-t border-brand-border pt-4">
@@ -102,10 +116,8 @@ export function SecurityTab({
             />
           </div>
         </CardBody>
-        <CardFooter className="flex justify-end">
-          <Button type="submit" variant="primary" size="sm" icon={Key}>
-            Update Password
-          </Button>
+        <CardFooter>
+          <FormActions submitLabel="Update Password" submitIcon={Key} />
         </CardFooter>
       </form>
     </Card>
@@ -113,4 +125,3 @@ export function SecurityTab({
 }
 
 export default SecurityTab;
-

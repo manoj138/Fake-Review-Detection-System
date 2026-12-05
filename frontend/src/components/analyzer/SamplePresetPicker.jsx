@@ -1,5 +1,6 @@
 import React from 'react';
 import { Zap } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 export function SamplePresetPicker({
   samples = [],
@@ -12,9 +13,9 @@ export function SamplePresetPicker({
   return (
     <div className={className}>
       {label && (
-        <label className="block text-xs font-semibold text-brand-muted uppercase tracking-wider mb-2">
+        <span className="block text-[11px] font-semibold text-brand-subtle uppercase tracking-wider mb-2">
           {label}
-        </label>
+        </span>
       )}
       <div className="flex flex-wrap gap-2">
         {samples.map((sample) => (
@@ -22,9 +23,11 @@ export function SamplePresetPicker({
             key={sample.label}
             type="button"
             onClick={() => onSelectSample && onSelectSample(sample)}
-            className="group inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-[#635BFF] border border-brand-border hover:border-indigo-200 transition-colors"
+            className={cn(
+              'group inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-surface hover:bg-blue-50 hover:text-brand-primary border border-brand-border hover:border-blue-200 transition-colors cursor-pointer'
+            )}
           >
-            <Zap className="w-3.5 h-3.5 text-brand-muted group-hover:text-[#635BFF] transition-colors" />
+            <Zap className="w-3.5 h-3.5 text-brand-subtle group-hover:text-brand-primary transition-colors" />
             <span>{sample.label}</span>
           </button>
         ))}
@@ -34,4 +37,3 @@ export function SamplePresetPicker({
 }
 
 export default SamplePresetPicker;
-

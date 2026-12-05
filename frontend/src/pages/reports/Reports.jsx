@@ -3,18 +3,24 @@ import { PageHeader } from '../../components/layout/PageHeader';
 import { Card } from '../../components/ui/Card';
 import { ExportButton } from '../../components/ui/ExportButton';
 import { SearchInput } from '../../components/ui/SearchInput';
-import { Select } from '../../components/ui/Select';
+import { DataTable } from '../../components/ui/DataTable';
+import { Select } from '../../components/forms';
 import { ReportTableRow } from '../../components/reports/ReportTableRow';
 import { ReportDetailsModal } from '../../components/reports/ReportDetailsModal';
-import { TableContainer } from '../../components/ui/TableContainer';
 import { MOCK_REPORTS } from '../../data/reportsData';
 import { useToast } from '../../hooks/useToast';
-import {
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  Download,
-} from 'lucide-react';
+import { Clock, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { cn } from '../../utils/cn';
+
+const REPORT_COLUMNS = [
+  { key: 'id', header: 'Report ID' },
+  { key: 'snippet', header: 'Review Snippet' },
+  { key: 'product', header: 'Target Product' },
+  { key: 'reason', header: 'Report Reason' },
+  { key: 'date', header: 'Date' },
+  { key: 'status', header: 'Status' },
+  { key: 'action', header: 'Action', align: 'right' },
+];
 
 export function Reports() {
   const [reports, setReports] = useState(MOCK_REPORTS);
@@ -57,7 +63,6 @@ export function Reports() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <PageHeader
         title="Moderation & Flagged Reports"
         subtitle="Manage user complaints, automated bot flags, and merchant dispute resolution workflows."
@@ -76,66 +81,78 @@ export function Reports() {
         <Card
           hover
           onClick={() => setStatusFilter('All')}
-          className={`p-4 cursor-pointer transition-all ${
-            statusFilter === 'All' ? 'border-[#635BFF] ring-1 ring-[#635BFF]' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            statusFilter === 'All' && 'border-brand-primary ring-1 ring-brand-primary'
+          )}
         >
           <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider">
             Total Reports
           </span>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{totalReports}</h3>
-          <span className="text-[11px] text-brand-muted mt-1 block">All recorded issues</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {totalReports}
+          </h3>
+          <span className="text-[11px] text-brand-subtle mt-1 block">All recorded issues</span>
         </Card>
 
         <Card
           hover
           onClick={() => setStatusFilter('Pending')}
-          className={`p-4 cursor-pointer transition-all ${
-            statusFilter === 'Pending' ? 'border-rose-500 ring-1 ring-rose-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            statusFilter === 'Pending' && 'border-brand-danger ring-1 ring-brand-danger'
+          )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-rose-700 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-red-700 uppercase tracking-wider">
               Pending
             </span>
-            <AlertTriangle className="w-4 h-4 text-rose-600" />
+            <AlertTriangle className="w-4 h-4 text-brand-danger" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{pendingCount}</h3>
-          <span className="text-[11px] text-rose-600 mt-1 block">Awaiting action</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {pendingCount}
+          </h3>
+          <span className="text-[11px] text-brand-danger mt-1 block">Awaiting action</span>
         </Card>
 
         <Card
           hover
           onClick={() => setStatusFilter('Reviewed')}
-          className={`p-4 cursor-pointer transition-all ${
-            statusFilter === 'Reviewed' ? 'border-amber-500 ring-1 ring-amber-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            statusFilter === 'Reviewed' && 'border-brand-warning ring-1 ring-brand-warning'
+          )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-amber-800 uppercase tracking-wider">
               Reviewed
             </span>
-            <Clock className="w-4 h-4 text-amber-600" />
+            <Clock className="w-4 h-4 text-brand-warning" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{reviewedCount}</h3>
-          <span className="text-[11px] text-amber-600 mt-1 block">Under investigation</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {reviewedCount}
+          </h3>
+          <span className="text-[11px] text-brand-warning mt-1 block">Under investigation</span>
         </Card>
 
         <Card
           hover
           onClick={() => setStatusFilter('Resolved')}
-          className={`p-4 cursor-pointer transition-all ${
-            statusFilter === 'Resolved' ? 'border-emerald-500 ring-1 ring-emerald-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            statusFilter === 'Resolved' && 'border-brand-success ring-1 ring-brand-success'
+          )}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
               Resolved
             </span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-brand-success" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{resolvedCount}</h3>
-          <span className="text-[11px] text-emerald-600 mt-1 block">Action completed</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {resolvedCount}
+          </h3>
+          <span className="text-[11px] text-brand-success mt-1 block">Action completed</span>
         </Card>
       </div>
 
@@ -151,8 +168,9 @@ export function Reports() {
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="w-full sm:w-48">
             <Select
+              aria-label="Filter reports by status"
               size="sm"
               value={statusFilter}
               onChange={setStatusFilter}
@@ -167,33 +185,27 @@ export function Reports() {
         </div>
       </Card>
 
-      {/* Reports Table */}
-      <TableContainer minWidth="min-w-[700px]">
-        <table className="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr className="border-b border-brand-border bg-slate-50/80 text-brand-muted uppercase font-semibold">
-              <th className="py-3 px-4">Report ID</th>
-              <th className="py-3 px-4">Review Snippet</th>
-              <th className="py-3 px-4">Target Product</th>
-              <th className="py-3 px-4">Report Reason</th>
-              <th className="py-3 px-4">Date</th>
-              <th className="py-3 px-4">Status</th>
-              <th className="py-3 px-4 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-brand-border text-brand-dark">
-            {filteredReports.map((report) => (
-              <ReportTableRow
-                key={report.id}
-                report={report}
-                onReview={setSelectedReport}
-              />
-            ))}
-          </tbody>
-        </table>
-      </TableContainer>
+      {/* Reports DataTable */}
+      <DataTable
+        columns={REPORT_COLUMNS}
+        data={filteredReports}
+        minWidth="min-w-[700px]"
+        emptyTitle="No matching reports"
+        emptyDescription="Adjust your search query or status filter to view flagged cases."
+        emptyActionLabel="Reset Filters"
+        onEmptyAction={() => {
+          setSearch('');
+          setStatusFilter('All');
+        }}
+        renderRow={(report) => (
+          <ReportTableRow
+            key={report.id}
+            report={report}
+            onReview={setSelectedReport}
+          />
+        )}
+      />
 
-      {/* Report Details and Action Modal */}
       <ReportDetailsModal
         report={selectedReport}
         isOpen={!!selectedReport}
@@ -204,4 +216,3 @@ export function Reports() {
   );
 }
 export default Reports;
-

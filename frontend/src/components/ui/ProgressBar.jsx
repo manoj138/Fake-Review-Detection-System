@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 export function ProgressBar({
   value = 0,
@@ -22,28 +23,28 @@ export function ProgressBar({
 
   const getVariantBg = () => {
     if (color) return '';
-    if (variant === 'success' || (variant === 'auto' && percentage < 30)) return 'bg-emerald-500';
-    if (variant === 'warning' || (variant === 'auto' && percentage < 70)) return 'bg-amber-500';
-    if (variant === 'danger' || (variant === 'auto' && percentage >= 70)) return 'bg-rose-500';
-    if (variant === 'primary') return 'bg-[#635BFF]';
-    if (variant === 'ai') return 'bg-[#8B5CF6]';
-    return 'bg-emerald-500';
+    if (variant === 'success' || (variant === 'auto' && percentage < 30)) return 'bg-brand-success';
+    if (variant === 'warning' || (variant === 'auto' && percentage < 70)) return 'bg-brand-warning';
+    if (variant === 'danger' || (variant === 'auto' && percentage >= 70)) return 'bg-brand-danger';
+    if (variant === 'primary') return 'bg-brand-primary';
+    if (variant === 'ai') return 'bg-brand-ai';
+    return 'bg-brand-success';
   };
 
   return (
-    <div className={`w-full space-y-1.5 ${className}`}>
+    <div className={cn('w-full space-y-1.5', className)}>
       {showLabel && (label || valueLabel) && (
         <div className="flex items-center justify-between text-xs">
           {label && <span className="font-medium text-brand-dark">{label}</span>}
-          <span className="font-semibold text-brand-dark">
+          <span className="font-semibold font-mono tabular-nums text-brand-dark">
             {valueLabel || `${percentage}%`}
           </span>
         </div>
       )}
 
-      <div className={`w-full bg-slate-100 rounded-full overflow-hidden ${heightStyles[height]}`}>
+      <div className={cn('w-full bg-brand-surface rounded-full overflow-hidden', heightStyles[height])}>
         <div
-          className={`h-full rounded-full transition-all duration-500 ease-out ${getVariantBg()}`}
+          className={cn('h-full rounded-full transition-all duration-500 ease-out', getVariantBg())}
           style={{
             width: `${percentage}%`,
             backgroundColor: color || undefined,
@@ -54,4 +55,3 @@ export function ProgressBar({
   );
 }
 export default ProgressBar;
-

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Search } from 'lucide-react';
 import { Button } from './Button';
+import { cn } from '../../utils/cn';
 
 export function EmptyState({
   icon: Icon = Search,
@@ -11,23 +12,23 @@ export function EmptyState({
   className = '',
 }) {
   return (
-    <div className={`flex flex-col items-center justify-center p-12 text-center bg-white rounded-xl border border-brand-border ${className}`}>
-      <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-brand-muted mb-3 border border-brand-border">
-        <Icon className="w-6 h-6 text-slate-400" />
+    <div
+      className={cn(
+        'flex flex-col items-center justify-center p-10 sm:p-12 text-center bg-brand-card rounded-xl border border-brand-border shadow-subtle',
+        className
+      )}
+    >
+      <div className="w-12 h-12 rounded-xl bg-brand-surface flex items-center justify-center text-brand-subtle mb-3 border border-brand-border">
+        <Icon className="w-5 h-5" />
       </div>
-      <h4 className="text-sm font-semibold text-brand-dark">{title}</h4>
-      <p className="text-xs text-brand-muted max-w-sm mt-1">{description}</p>
+      <h4 className="text-sm font-semibold text-brand-dark font-display">{title}</h4>
+      <p className="text-xs text-brand-muted max-w-sm mt-1 leading-relaxed">{description}</p>
       {actionLabel && onAction && (
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={onAction}
-          className="mt-4"
-        >
+        <Button variant="secondary" size="sm" onClick={onAction} className="mt-4">
           {actionLabel}
         </Button>
       )}
     </div>
   );
 }
-
+export default EmptyState;

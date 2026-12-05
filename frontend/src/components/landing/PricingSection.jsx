@@ -56,13 +56,13 @@ const PLANS = [
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="py-20 bg-slate-50 border-t border-brand-border">
+    <section id="pricing" className="py-20 bg-brand-surface/60 border-t border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#635BFF]">
+          <span className="text-xs font-bold font-mono uppercase tracking-wider text-brand-primary">
             Transparent Pricing
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-brand-dark mt-2">
+          <h2 className="text-3xl font-extrabold font-display tracking-tight text-brand-dark mt-2">
             Predictable Plans for Any Catalog Size
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted mt-2">
@@ -79,4 +79,4 @@ export function PricingSection() {
     </section>
   );
 }
-
+export default PricingSection;

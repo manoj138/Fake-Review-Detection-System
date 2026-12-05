@@ -3,23 +3,30 @@ import { PageHeader } from '../../components/layout/PageHeader';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { SearchInput } from '../../components/ui/SearchInput';
-import { Select } from '../../components/ui/Select';
+import { Select } from '../../components/forms';
+import { DataTable } from '../../components/ui/DataTable';
 import { ReviewDetailsModal } from '../../components/reviews/ReviewDetailsModal';
 import { ReviewTableRow } from '../../components/reviews/ReviewTableRow';
 import { Pagination } from '../../components/ui/Pagination';
-import { EmptyState } from '../../components/ui/EmptyState';
-import { TableContainer } from '../../components/ui/TableContainer';
 import { MOCK_REVIEWS } from '../../data/reviewsData';
 import { useFilters } from '../../hooks/useFilters';
 import { usePagination } from '../../hooks/usePagination';
 import { useLocation } from 'react-router-dom';
-import {
-  RotateCcw,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-} from 'lucide-react';
+import { RotateCcw, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
 import { useToast } from '../../hooks/useToast';
+import { cn } from '../../utils/cn';
+
+const COLUMNS = [
+  { key: 'snippet', header: 'Review Content' },
+  { key: 'product', header: 'Product' },
+  { key: 'rating', header: 'Rating' },
+  { key: 'sentiment', header: 'Sentiment' },
+  { key: 'fakeProbability', header: 'Fake Prob.' },
+  { key: 'riskLevel', header: 'Risk' },
+  { key: 'status', header: 'Status' },
+  { key: 'date', header: 'Date' },
+  { key: 'action', header: 'Action', align: 'right' },
+];
 
 export function ReviewExplorer() {
   const [reviews, setReviews] = useState(MOCK_REVIEWS);
@@ -40,7 +47,6 @@ export function ReviewExplorer() {
     changeRowsPerPage,
   } = usePagination(filteredData, 8);
 
-  // Sync search query param if navigated from Header
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const query = params.get('q');
@@ -64,7 +70,6 @@ export function ReviewExplorer() {
     );
   };
 
-  // Metrics summary
   const totalCount = reviews.length;
   const genuineCount = reviews.filter((r) => r.status === 'Genuine').length;
   const suspiciousCount = reviews.filter((r) => r.status === 'Suspicious').length;
@@ -72,7 +77,6 @@ export function ReviewExplorer() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <PageHeader
         title="Review Explorer"
         subtitle="Explore, filter and monitor customer reviews across products with multidimensional heuristic filters."
@@ -83,73 +87,84 @@ export function ReviewExplorer() {
         <Card
           hover
           onClick={() => updateFilter('status', 'All')}
-          className={`p-4 cursor-pointer transition-all ${
-            filters.status === 'All' ? 'border-[#635BFF] ring-1 ring-[#635BFF]' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            filters.status === 'All' && 'border-brand-primary ring-1 ring-brand-primary'
+          )}
         >
           <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider">
             All Reviews
           </span>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{totalCount}</h3>
-          <span className="text-[11px] text-brand-muted mt-1 block">Full repository</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {totalCount}
+          </h3>
+          <span className="text-[11px] text-brand-subtle mt-1 block">Full repository</span>
         </Card>
 
         <Card
           hover
           onClick={() => updateFilter('status', 'Genuine')}
-          className={`p-4 cursor-pointer transition-all ${
-            filters.status === 'Genuine' ? 'border-emerald-500 ring-1 ring-emerald-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            filters.status === 'Genuine' && 'border-brand-success ring-1 ring-brand-success'
+          )}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
               Genuine
             </span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-brand-success" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{genuineCount}</h3>
-          <span className="text-[11px] text-emerald-600 mt-1 block">Verified authentic</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {genuineCount}
+          </h3>
+          <span className="text-[11px] text-brand-success mt-1 block">Verified authentic</span>
         </Card>
 
         <Card
           hover
           onClick={() => updateFilter('status', 'Suspicious')}
-          className={`p-4 cursor-pointer transition-all ${
-            filters.status === 'Suspicious' ? 'border-rose-500 ring-1 ring-rose-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            filters.status === 'Suspicious' && 'border-brand-danger ring-1 ring-brand-danger'
+          )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-rose-700 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-red-700 uppercase tracking-wider">
               Suspicious
             </span>
-            <AlertTriangle className="w-4 h-4 text-rose-600" />
+            <AlertTriangle className="w-4 h-4 text-brand-danger" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{suspiciousCount}</h3>
-          <span className="text-[11px] text-rose-600 mt-1 block">Flagged for risk</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {suspiciousCount}
+          </h3>
+          <span className="text-[11px] text-brand-danger mt-1 block">Flagged for risk</span>
         </Card>
 
         <Card
           hover
           onClick={() => updateFilter('status', 'Uncertain')}
-          className={`p-4 cursor-pointer transition-all ${
-            filters.status === 'Uncertain' ? 'border-amber-500 ring-1 ring-amber-500' : ''
-          }`}
+          className={cn(
+            'p-4 cursor-pointer',
+            filters.status === 'Uncertain' && 'border-brand-warning ring-1 ring-brand-warning'
+          )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-amber-800 uppercase tracking-wider">
               Pending Review
             </span>
-            <Clock className="w-4 h-4 text-amber-600" />
+            <Clock className="w-4 h-4 text-brand-warning" />
           </div>
-          <h3 className="text-xl font-bold text-brand-dark mt-1">{uncertainCount}</h3>
-          <span className="text-[11px] text-amber-600 mt-1 block">Borderline score</span>
+          <h3 className="text-xl font-bold font-display tabular-nums text-brand-dark mt-1">
+            {uncertainCount}
+          </h3>
+          <span className="text-[11px] text-brand-warning mt-1 block">Borderline score</span>
         </Card>
       </div>
 
       {/* Filter Toolbar */}
       <Card className="p-4">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
-          {/* Search Field */}
           <div className="flex-1 min-w-[220px]">
             <SearchInput
               size="sm"
@@ -159,9 +174,9 @@ export function ReviewExplorer() {
             />
           </div>
 
-          {/* Dropdown Filters */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-wrap">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <Select
+              aria-label="Filter by status"
               size="sm"
               value={filters.status}
               onChange={(val) => updateFilter('status', val)}
@@ -174,6 +189,7 @@ export function ReviewExplorer() {
             />
 
             <Select
+              aria-label="Filter by risk level"
               size="sm"
               value={filters.riskLevel}
               onChange={(val) => updateFilter('riskLevel', val)}
@@ -187,6 +203,7 @@ export function ReviewExplorer() {
             />
 
             <Select
+              aria-label="Filter by sentiment"
               size="sm"
               value={filters.sentiment}
               onChange={(val) => updateFilter('sentiment', val)}
@@ -199,6 +216,7 @@ export function ReviewExplorer() {
             />
 
             <Select
+              aria-label="Filter by star rating"
               size="sm"
               value={filters.rating}
               onChange={(val) => updateFilter('rating', val)}
@@ -213,7 +231,6 @@ export function ReviewExplorer() {
             />
           </div>
 
-          {/* Reset Filters CTA */}
           {isFiltered && (
             <Button
               variant="ghost"
@@ -230,42 +247,23 @@ export function ReviewExplorer() {
         </div>
       </Card>
 
-      {/* Main Table */}
-      {paginatedData.length === 0 ? (
-        <EmptyState
-          title="No reviews match your filters"
-          description="Try broadening your search term or resetting the risk and status dropdowns."
-          actionLabel="Clear All Filters"
-          onAction={resetFilters}
-        />
-      ) : (
-        <TableContainer minWidth="min-w-[720px]">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-brand-border bg-slate-50/80 text-brand-muted uppercase font-semibold">
-                <th className="py-3 px-4">Review Content</th>
-                <th className="py-3 px-4">Product</th>
-                <th className="py-3 px-4">Rating</th>
-                <th className="py-3 px-4">Sentiment</th>
-                <th className="py-3 px-4">Fake Prob.</th>
-                <th className="py-3 px-4">Risk</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-border text-brand-dark">
-              {paginatedData.map((review) => (
-                <ReviewTableRow
-                  key={review.id}
-                  review={review}
-                  onInspect={setSelectedReview}
-                />
-              ))}
-            </tbody>
-          </table>
-
-          {/* Table Pagination */}
+      {/* Main DataTable */}
+      <DataTable
+        columns={COLUMNS}
+        data={paginatedData}
+        minWidth="min-w-[720px]"
+        emptyTitle="No reviews match your filters"
+        emptyDescription="Try broadening your search term or resetting the risk and status dropdowns."
+        emptyActionLabel="Clear All Filters"
+        onEmptyAction={resetFilters}
+        renderRow={(review) => (
+          <ReviewTableRow
+            key={review.id}
+            review={review}
+            onInspect={setSelectedReview}
+          />
+        )}
+        footer={
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
@@ -274,10 +272,9 @@ export function ReviewExplorer() {
             onPageChange={goToPage}
             onRowsPerPageChange={changeRowsPerPage}
           />
-        </TableContainer>
-      )}
+        }
+      />
 
-      {/* Review Details Inspection Modal */}
       <ReviewDetailsModal
         review={selectedReview}
         isOpen={!!selectedReview}
@@ -288,4 +285,3 @@ export function ReviewExplorer() {
   );
 }
 export default ReviewExplorer;
-

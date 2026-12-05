@@ -5,7 +5,7 @@ import { Header } from './Header';
 import { ResponsiveDrawer } from './ResponsiveDrawer';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
-import { HelpCircle, ExternalLink, ShieldCheck, Mail } from 'lucide-react';
+import { ShieldCheck, Mail } from 'lucide-react';
 import { useToast } from '../../hooks/useToast';
 
 export function AppLayout() {
@@ -20,14 +20,14 @@ export function AppLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] flex flex-row font-sans text-[#172033] antialiased overflow-x-hidden">
-      {/* Desktop Sidebar (Fixed width ~256px on lg+) */}
+    <div className="min-h-screen bg-brand-bg flex flex-row font-sans text-brand-dark antialiased overflow-x-hidden">
+      {/* Desktop Sidebar */}
       <Sidebar
         className="hidden lg:flex flex-shrink-0"
         onHelpClick={() => setHelpModalOpen(true)}
       />
 
-      {/* Mobile Drawer (< lg screens) */}
+      {/* Mobile Drawer */}
       <ResponsiveDrawer
         isOpen={mobileDrawerOpen}
         onClose={() => setMobileDrawerOpen(false)}
@@ -38,7 +38,7 @@ export function AppLayout() {
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         <Header onMenuClick={() => setMobileDrawerOpen(true)} />
 
-        <main className="flex-1 p-3.5 sm:p-5 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
@@ -52,7 +52,7 @@ export function AppLayout() {
         maxWidth="max-w-xl"
         footer={
           <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 w-full">
-            <span className="text-[11px] text-brand-muted">Version 1.0.0 (Production Build)</span>
+            <span className="text-[11px] font-mono text-brand-subtle">Version 1.0.0 (Production Build)</span>
             <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
               <Button variant="secondary" size="sm" onClick={() => setHelpModalOpen(false)}>
                 Dismiss
@@ -65,9 +65,9 @@ export function AppLayout() {
         }
       >
         <div className="space-y-4 text-xs text-brand-muted leading-relaxed">
-          <div className="p-3.5 sm:p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 text-brand-dark">
-            <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm text-[#635BFF] mb-1">
-              <ShieldCheck className="w-4 h-4 text-[#635BFF] flex-shrink-0" />
+          <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-brand-dark">
+            <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm text-brand-primary mb-1">
+              <ShieldCheck className="w-4 h-4 text-brand-primary flex-shrink-0" />
               <span>AI Review Intelligence Architecture</span>
             </div>
             <p className="text-xs text-brand-muted leading-relaxed">

@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from './Modal';
 import { Button } from './Button';
 import { AlertTriangle, Info } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 export function ConfirmationDialog({
   isOpen,
@@ -22,21 +23,14 @@ export function ConfirmationDialog({
       maxWidth="max-w-md"
       footer={
         <div className="flex items-center justify-end gap-2.5 w-full">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={onClose}
-            disabled={loading}
-          >
+          <Button variant="secondary" size="sm" onClick={onClose} disabled={loading}>
             {cancelLabel}
           </Button>
           <Button
             variant={variant}
             size="sm"
             loading={loading}
-            onClick={() => {
-              onConfirm && onConfirm();
-            }}
+            onClick={() => onConfirm && onConfirm()}
           >
             {confirmLabel}
           </Button>
@@ -45,11 +39,12 @@ export function ConfirmationDialog({
     >
       <div className="flex items-start gap-3.5 py-1">
         <div
-          className={`p-2.5 rounded-full flex-shrink-0 ${
+          className={cn(
+            'p-2.5 rounded-xl flex-shrink-0 border',
             variant === 'danger'
-              ? 'bg-rose-50 text-rose-600 border border-rose-100'
-              : 'bg-indigo-50 text-[#635BFF] border border-indigo-100'
-          }`}
+              ? 'bg-red-50 text-brand-danger border-red-200'
+              : 'bg-blue-50 text-brand-primary border-blue-200'
+          )}
         >
           {variant === 'danger' ? (
             <AlertTriangle className="w-5 h-5" />
@@ -57,7 +52,7 @@ export function ConfirmationDialog({
             <Info className="w-5 h-5" />
           )}
         </div>
-        <div className="text-xs text-brand-muted leading-relaxed pt-0.5">
+        <div className="text-xs sm:text-sm text-brand-muted leading-relaxed pt-0.5">
           {message}
         </div>
       </div>
@@ -66,4 +61,3 @@ export function ConfirmationDialog({
 }
 
 export default ConfirmationDialog;
-

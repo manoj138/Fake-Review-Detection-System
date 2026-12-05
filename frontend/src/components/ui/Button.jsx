@@ -1,4 +1,6 @@
 import React from 'react';
+import { Loader2 } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 export function Button({
   children,
@@ -13,21 +15,28 @@ export function Button({
   type = 'button',
   ...props
 }) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed select-none';
+  const baseStyles =
+    'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none cursor-pointer active:scale-[0.99]';
 
   const sizeStyles = {
-    sm: 'text-xs px-2.5 py-1.5 gap-1.5',
-    md: 'text-sm px-3.5 py-2 gap-2',
-    lg: 'text-base px-5 py-2.5 gap-2.5',
+    sm: 'text-xs h-8 px-3 gap-1.5',
+    md: 'text-xs sm:text-sm h-9 px-3.5 gap-2',
+    lg: 'text-sm h-11 px-5 gap-2',
   };
 
   const variantStyles = {
-    primary: 'bg-[#635BFF] text-white hover:bg-[#5249E0] focus:ring-[#635BFF] shadow-sm',
-    secondary: 'bg-white text-brand-dark border border-brand-border hover:bg-slate-50 focus:ring-slate-300 shadow-sm',
-    outline: 'border border-[#635BFF] text-[#635BFF] hover:bg-indigo-50 focus:ring-[#635BFF]',
-    ghost: 'text-brand-muted hover:text-brand-dark hover:bg-slate-100 focus:ring-slate-200',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500 shadow-sm',
-    ai: 'bg-gradient-to-r from-[#635BFF] to-[#8B5CF6] text-white hover:opacity-95 focus:ring-[#8B5CF6] shadow-sm',
+    primary:
+      'bg-brand-primary text-white hover:bg-brand-primaryHover focus-visible:ring-brand-primary shadow-subtle',
+    secondary:
+      'bg-white text-brand-dark border border-brand-border hover:bg-brand-surface hover:border-slate-300 focus-visible:ring-slate-400 shadow-subtle',
+    outline:
+      'border border-brand-primary/40 text-brand-primary bg-white hover:bg-brand-primary/5 hover:border-brand-primary focus-visible:ring-brand-primary',
+    ghost:
+      'text-brand-muted hover:text-brand-dark hover:bg-brand-surface focus-visible:ring-slate-300',
+    danger:
+      'bg-brand-danger text-white hover:bg-red-700 focus-visible:ring-brand-danger shadow-subtle',
+    ai:
+      'bg-brand-ai text-white hover:bg-brand-aiHover focus-visible:ring-brand-ai shadow-subtle',
   };
 
   return (
@@ -35,20 +44,19 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       onClick={onClick}
-      className={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={cn(baseStyles, sizeStyles[size], variantStyles[variant], className)}
       {...props}
     >
       {loading ? (
-        <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
+        <Loader2 className="w-4 h-4 animate-spin flex-shrink-0" />
       ) : (
         Icon && iconPosition === 'left' && <Icon className="w-4 h-4 flex-shrink-0" />
       )}
       <span>{children}</span>
-      {!loading && Icon && iconPosition === 'right' && <Icon className="w-4 h-4 flex-shrink-0" />}
+      {!loading && Icon && iconPosition === 'right' && (
+        <Icon className="w-4 h-4 flex-shrink-0" />
+      )}
     </button>
   );
 }
-
+export default Button;

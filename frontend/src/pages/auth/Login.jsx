@@ -2,15 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthLayout } from '../../components/auth/AuthLayout';
 import { AuthFormContainer } from '../../components/auth/AuthFormContainer';
-import { FormInput } from '../../components/auth/FormInput';
-import { PasswordInput } from '../../components/auth/PasswordInput';
 import { SocialLoginButton } from '../../components/auth/SocialLoginButton';
 import { AuthDivider } from '../../components/auth/AuthDivider';
 import { AuthFooter } from '../../components/auth/AuthFooter';
+import { EmailInput, PasswordInput, Checkbox } from '../../components/forms';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../hooks/useToast';
-import { ArrowRight, LogIn } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export function Login() {
   const [email, setEmail] = useState('demo.officer@reviewguard.ai');
@@ -24,7 +23,6 @@ export function Login() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // If already authenticated, redirect to dashboard
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });
@@ -54,14 +52,11 @@ export function Login() {
     if (!validate()) return;
 
     setIsLoading(true);
-
-    // Simulate authentication API latency
     setTimeout(() => {
       login(email, password, rememberMe);
       setIsLoading(false);
       showToast('Welcome back! Review intelligence session started.', 'success');
 
-      // Navigate to attempted route or dashboard
       const from = location.state?.from?.pathname || '/dashboard';
       navigate(from, { replace: true });
     }, 500);
@@ -77,10 +72,9 @@ export function Login() {
 
         <AuthDivider text="Or sign in with email" />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <FormInput
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <EmailInput
             id="email"
-            type="email"
             label="Work Email Address"
             required
             placeholder="you@company.com"
@@ -105,27 +99,22 @@ export function Login() {
             error={errors.password}
           />
 
-          {/* Remember me & Forgot Password */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
-            <label className="flex items-center gap-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded border-brand-border text-[#635BFF] focus:ring-[#635BFF]"
-              />
-              <span className="text-brand-muted">Remember me for 30 days</span>
-            </label>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <Checkbox
+              id="remember-me"
+              checked={rememberMe}
+              onChange={setRememberMe}
+              label="Remember me for 30 days"
+            />
 
             <Link
               to="/forgot-password"
-              className="text-[#635BFF] hover:underline font-semibold"
+              className="text-xs text-brand-primary hover:underline font-semibold"
             >
               Forgot password?
             </Link>
           </div>
 
-          {/* Submit CTA */}
           <Button
             type="submit"
             variant="primary"
@@ -138,13 +127,9 @@ export function Login() {
             Sign In to Dashboard
           </Button>
 
-          {/* Register switch link */}
           <div className="text-center text-xs text-brand-muted pt-3 border-t border-brand-border mt-4">
             <span>Don't have an account yet? </span>
-            <Link
-              to="/register"
-              className="text-[#635BFF] hover:underline font-semibold"
-            >
+            <Link to="/register" className="text-brand-primary hover:underline font-semibold">
               Create free account
             </Link>
           </div>
@@ -156,4 +141,3 @@ export function Login() {
   );
 }
 export default Login;
-

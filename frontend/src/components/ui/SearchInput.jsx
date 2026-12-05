@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 export function SearchInput({
   value,
@@ -11,8 +12,8 @@ export function SearchInput({
   ...props
 }) {
   const sizeStyles = {
-    sm: 'text-xs pl-8 pr-7 py-1.5',
-    md: 'text-sm pl-9 pr-8 py-2',
+    sm: 'h-9 text-xs pl-8 pr-7 rounded-lg',
+    md: 'h-10 text-sm pl-9 pr-8 rounded-lg',
   };
 
   const iconSizes = {
@@ -21,24 +22,29 @@ export function SearchInput({
   };
 
   return (
-    <div className={`relative flex items-center ${className}`}>
+    <div className={cn('relative flex items-center', className)}>
       <Search
-        className={`absolute text-brand-muted pointer-events-none ${iconSizes[size]}`}
+        className={cn('absolute text-brand-subtle pointer-events-none', iconSizes[size])}
       />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full bg-white border border-brand-border rounded-lg text-brand-dark placeholder-brand-muted/70 focus:outline-none focus:ring-2 focus:ring-[#635BFF]/20 focus:border-[#635BFF] transition-all ${sizeStyles[size]}`}
+        aria-label={props['aria-label'] || placeholder}
+        className={cn(
+          'w-full bg-white border border-brand-border text-brand-dark placeholder:text-brand-subtle/75 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary transition-all duration-150',
+          sizeStyles[size]
+        )}
         {...props}
       />
       {value && (
         <button
           type="button"
           onClick={() => (onClear ? onClear() : onChange(''))}
-          className="absolute right-2.5 text-brand-muted hover:text-brand-dark transition-colors p-0.5 rounded"
+          className="absolute right-2.5 text-brand-subtle hover:text-brand-dark transition-colors p-0.5 rounded"
           title="Clear search"
+          aria-label="Clear search"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -46,4 +52,4 @@ export function SearchInput({
     </div>
   );
 }
-
+export default SearchInput;

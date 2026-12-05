@@ -13,7 +13,7 @@ function CustomTooltip({ active, payload, label }) {
   if (active && payload && payload.length) {
     return (
       <div className="bg-white p-3 rounded-xl border border-brand-border shadow-popover text-xs">
-        <p className="font-semibold text-brand-dark mb-1.5">{label}</p>
+        <p className="font-semibold font-display text-brand-dark mb-1.5">{label}</p>
         <div className="space-y-1">
           {payload.map((entry, index) => (
             <div key={index} className="flex items-center justify-between gap-4">
@@ -24,7 +24,7 @@ function CustomTooltip({ active, payload, label }) {
                 />
                 {entry.name}:
               </span>
-              <span className="font-semibold text-brand-dark">
+              <span className="font-semibold font-mono tabular-nums text-brand-dark">
                 {entry.value.toLocaleString()}
               </span>
             </div>
@@ -46,26 +46,26 @@ export function ReviewTrendChart({ data = [], height = 300 }) {
         >
           <defs>
             <linearGradient id="genuineGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#16A34A" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#16A34A" stopOpacity={0.0} />
+              <stop offset="5%" stopColor="#059669" stopOpacity={0.22} />
+              <stop offset="95%" stopColor="#059669" stopOpacity={0.0} />
             </linearGradient>
             <linearGradient id="suspiciousGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#EF6464" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#EF6464" stopOpacity={0.0} />
+              <stop offset="5%" stopColor="#DC2626" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#DC2626" stopOpacity={0.0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F4F9" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
           <XAxis
             dataKey="date"
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: '#718096' }}
+            tick={{ fontSize: 11, fill: '#475569' }}
             dy={8}
           />
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fontSize: 11, fill: '#718096' }}
+            tick={{ fontSize: 11, fill: '#475569' }}
             dx={-4}
           />
           <Tooltip content={<CustomTooltip />} />
@@ -73,8 +73,8 @@ export function ReviewTrendChart({ data = [], height = 300 }) {
             type="monotone"
             dataKey="genuine"
             name="Genuine Reviews"
-            stroke="#16A34A"
-            strokeWidth={2.5}
+            stroke="#059669"
+            strokeWidth={2.25}
             fillOpacity={1}
             fill="url(#genuineGradient)"
           />
@@ -82,8 +82,8 @@ export function ReviewTrendChart({ data = [], height = 300 }) {
             type="monotone"
             dataKey="suspicious"
             name="Suspicious Reviews"
-            stroke="#EF6464"
-            strokeWidth={2.5}
+            stroke="#DC2626"
+            strokeWidth={2.25}
             fillOpacity={1}
             fill="url(#suspiciousGradient)"
           />
@@ -92,4 +92,4 @@ export function ReviewTrendChart({ data = [], height = 300 }) {
     </div>
   );
 }
-
+export default ReviewTrendChart;

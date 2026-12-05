@@ -2,10 +2,13 @@ import React, { useState, useMemo } from 'react';
 import { PageHeader } from '../../components/layout/PageHeader';
 import { Card } from '../../components/ui/Card';
 import { SearchInput } from '../../components/ui/SearchInput';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { ProductCard } from '../../components/products/ProductCard';
 import { ProductDetailsModal } from '../../components/products/ProductDetailsModal';
 import { MOCK_PRODUCTS } from '../../data/productsData';
 import { MOCK_REVIEWS } from '../../data/reviewsData';
+import { cn } from '../../utils/cn';
+import { PackageSearch } from 'lucide-react';
 
 export function Products() {
   const [products] = useState(MOCK_PRODUCTS);
@@ -31,7 +34,6 @@ export function Products() {
     });
   }, [products, search, categoryFilter]);
 
-  // Associated reviews for selected product in modal
   const productReviews = useMemo(() => {
     if (!selectedProduct) return [];
     return MOCK_REVIEWS.filter((r) => r.productId === selectedProduct.id);
@@ -39,13 +41,11 @@ export function Products() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <PageHeader
         title="Product Intelligence"
         subtitle="Track review authenticity, reputation risk, and synthetic review density across all catalog products."
       />
 
-      {/* Filter and Search Bar */}
       <Card className="p-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="w-full sm:w-80">
@@ -58,17 +58,21 @@ export function Products() {
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 sm:pb-0">
-            <span className="text-xs text-brand-muted hidden sm:inline flex-shrink-0">Category:</span>
+            <span className="text-xs text-brand-muted hidden sm:inline flex-shrink-0">
+              Category:
+            </span>
             <div className="flex items-center gap-1.5 flex-nowrap sm:flex-wrap">
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setCategoryFilter(cat)}
-                  className={`px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-lg transition-colors flex-shrink-0 ${
+                  className={cn(
+                    'px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-lg transition-colors flex-shrink-0 cursor-pointer',
                     categoryFilter === cat
-                      ? 'bg-[#635BFF] text-white shadow-xs font-semibold'
-                      : 'bg-slate-100 text-brand-dark hover:bg-slate-200'
-                  }`}
+                      ? 'bg-brand-primary text-white shadow-subtle font-semibold'
+                      : 'bg-brand-surface text-brand-dark hover:bg-slate-200'
+                  )}
                 >
                   {cat}
                 </button>
@@ -78,18 +82,29 @@ export function Products() {
         </div>
       </Card>
 
-      {/* Products Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredProducts.map((prod) => (
-          <ProductCard
-            key={prod.id}
-            product={prod}
-            onSelect={setSelectedProduct}
-          />
-        ))}
-      </div>
+      {filteredProducts.length === 0 ? (
+        <EmptyState
+          icon={PackageSearch}
+          title="No catalog products found"
+          description="Try clearing your SKU search or switching back to all categories."
+          actionLabel="Reset Product Filters"
+          onAction={() => {
+            setSearch('');
+            setCategoryFilter('All');
+          }}
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredProducts.map((prod) => (
+            <ProductCard
+              key={prod.id}
+              product={prod}
+              onSelect={setSelectedProduct}
+            />
+          ))}
+        </div>
+      )}
 
-      {/* Product Details Modal */}
       <ProductDetailsModal
         product={selectedProduct}
         reviews={productReviews}
@@ -100,4 +115,3 @@ export function Products() {
   );
 }
 export default Products;
-

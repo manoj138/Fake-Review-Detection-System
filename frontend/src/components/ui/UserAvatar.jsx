@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 const SIZES = {
   xs: 'w-6 h-6 text-[10px]',
@@ -17,8 +18,8 @@ const STATUS_SIZES = {
 };
 
 const STATUS_COLORS = {
-  online: 'bg-emerald-500',
-  busy: 'bg-rose-500',
+  online: 'bg-brand-success',
+  busy: 'bg-brand-danger',
   offline: 'bg-slate-400',
 };
 
@@ -46,19 +47,24 @@ export function UserAvatar({
   return (
     <div
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center flex-shrink-0 select-none ${
-        onClick ? 'cursor-pointer hover:opacity-90' : ''
-      } ${className}`}
+      className={cn(
+        'relative inline-flex items-center justify-center flex-shrink-0 select-none',
+        onClick && 'cursor-pointer hover:opacity-90',
+        className
+      )}
     >
       {image ? (
         <img
           src={image}
           alt={name}
-          className={`${sizeClasses} rounded-full object-cover border border-brand-border`}
+          className={cn(sizeClasses, 'rounded-full object-cover border border-brand-border')}
         />
       ) : (
         <div
-          className={`${sizeClasses} rounded-full bg-gradient-to-tr from-[#635BFF] to-[#8B5CF6] text-white flex items-center justify-center shadow-xs font-sans tracking-wide`}
+          className={cn(
+            sizeClasses,
+            'rounded-full bg-brand-primary text-white flex items-center justify-center shadow-subtle font-display tracking-wide'
+          )}
         >
           {getInitials(name)}
         </div>
@@ -66,7 +72,11 @@ export function UserAvatar({
 
       {status && (
         <span
-          className={`absolute bottom-0 right-0 rounded-full ring-1 ring-white ${statusSize} ${statusColor}`}
+          className={cn(
+            'absolute bottom-0 right-0 rounded-full ring-2 ring-white',
+            statusSize,
+            statusColor
+          )}
           title={`Status: ${status}`}
         />
       )}
@@ -75,4 +85,3 @@ export function UserAvatar({
 }
 
 export default UserAvatar;
-

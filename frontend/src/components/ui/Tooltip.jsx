@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { cn } from '../../utils/cn';
 
 export function Tooltip({
   content,
@@ -17,7 +18,7 @@ export function Tooltip({
 
   return (
     <div
-      className={`relative inline-flex items-center ${className}`}
+      className={cn('relative inline-flex items-center', className)}
       onMouseEnter={() => setIsVisible(true)}
       onMouseLeave={() => setIsVisible(false)}
       onFocus={() => setIsVisible(true)}
@@ -28,7 +29,10 @@ export function Tooltip({
       {isVisible && content && (
         <div
           role="tooltip"
-          className={`absolute z-50 px-2.5 py-1 text-xs font-medium text-white bg-slate-900/95 rounded-lg shadow-lg whitespace-nowrap pointer-events-none animate-fade-in ${positionClasses[position]}`}
+          className={cn(
+            'absolute z-50 px-2.5 py-1 text-xs font-medium text-white bg-brand-sidebar rounded-lg shadow-popover whitespace-nowrap pointer-events-none animate-fade-in',
+            positionClasses[position]
+          )}
         >
           {content}
         </div>
@@ -37,4 +41,3 @@ export function Tooltip({
   );
 }
 export default Tooltip;
-

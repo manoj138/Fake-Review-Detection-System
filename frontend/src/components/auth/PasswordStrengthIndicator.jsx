@@ -17,36 +17,36 @@ export function PasswordStrengthIndicator({ password = '' }) {
         return {
           score: 1,
           label: 'Weak',
-          colorClass: 'text-rose-600',
-          barColor: 'bg-rose-500',
+          colorClass: 'text-brand-danger',
+          barColor: 'bg-brand-danger',
         };
       case 2:
         return {
           score: 2,
           label: 'Fair',
-          colorClass: 'text-amber-600',
-          barColor: 'bg-amber-500',
+          colorClass: 'text-brand-warning',
+          barColor: 'bg-brand-warning',
         };
       case 3:
         return {
           score: 3,
           label: 'Good',
-          colorClass: 'text-indigo-600',
-          barColor: 'bg-[#635BFF]',
+          colorClass: 'text-brand-primary',
+          barColor: 'bg-brand-primary',
         };
       case 4:
         return {
           score: 4,
           label: 'Strong',
-          colorClass: 'text-emerald-600',
-          barColor: 'bg-emerald-500',
+          colorClass: 'text-brand-success',
+          barColor: 'bg-brand-success',
         };
       default:
         return {
           score: 1,
           label: 'Too short',
-          colorClass: 'text-rose-500',
-          barColor: 'bg-rose-400',
+          colorClass: 'text-brand-danger',
+          barColor: 'bg-red-400',
         };
     }
   }, [password]);
@@ -73,4 +73,4 @@ export function PasswordStrengthIndicator({ password = '' }) {
     </div>
   );
 }
-
+export default PasswordStrengthIndicator;

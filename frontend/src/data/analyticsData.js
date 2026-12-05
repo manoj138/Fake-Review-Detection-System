@@ -15,10 +15,10 @@ export const RATING_AUTHENTICITY = [
 ];
 
 export const DETECTION_REASONS_BREAKDOWN = [
-  { reason: 'Excessive Promotional Buzzwords', count: 1840, percentage: 43.6, color: '#EF6464' },
-  { reason: 'Syntactic Duplication & Bot Templates', count: 1220, percentage: 28.9, color: '#F59E0B' },
-  { reason: 'Burst Submission Velocity (IP Cluster)', count: 910, percentage: 21.5, color: '#8B5CF6' },
-  { reason: 'Sentiment vs Rating Dissonance', count: 480, percentage: 11.4, color: '#635BFF' },
+  { reason: 'Excessive Promotional Buzzwords', count: 1840, percentage: 43.6, color: '#DC2626' },
+  { reason: 'Syntactic Duplication & Bot Templates', count: 1220, percentage: 28.9, color: '#D97706' },
+  { reason: 'Burst Submission Velocity (IP Cluster)', count: 910, percentage: 21.5, color: '#0D9488' },
+  { reason: 'Sentiment vs Rating Dissonance', count: 480, percentage: 11.4, color: '#1D4ED8' },
   { reason: 'Unverified New Account Clustering', count: 340, percentage: 8.1, color: '#64748B' },
 ];
 
@@ -30,4 +30,3 @@ export const HOURLY_SUSPICIOUS_HEAT = [
   { hour: '16:00', normal: 640, botBursts: 110 },
   { hour: '20:00', normal: 490, botBursts: 195 },
 ];
-

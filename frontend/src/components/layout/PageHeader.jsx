@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 export function PageHeader({
   title,
@@ -8,10 +9,15 @@ export function PageHeader({
   className = '',
 }) {
   return (
-    <div className={`flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 ${className}`}>
-      <div>
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-xl sm:text-2xl font-bold text-brand-dark tracking-tight">
+    <div
+      className={cn(
+        'flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6',
+        className
+      )}
+    >
+      <div className="min-w-0">
+        <div className="flex items-center flex-wrap gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold font-display text-brand-dark tracking-tight">
             {title}
           </h1>
           {badge && <div>{badge}</div>}
@@ -24,11 +30,9 @@ export function PageHeader({
       </div>
 
       {actions && (
-        <div className="flex items-center flex-wrap gap-2.5">
-          {actions}
-        </div>
+        <div className="flex items-center flex-wrap gap-2.5 flex-shrink-0">{actions}</div>
       )}
     </div>
   );
 }
-
+export default PageHeader;

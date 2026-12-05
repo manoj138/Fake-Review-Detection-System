@@ -12,7 +12,7 @@ import { LandingFooter } from '../../components/landing/LandingFooter';
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F5F7FB] text-[#172033] selection:bg-[#635BFF] selection:text-white">
+    <div className="min-h-screen bg-brand-bg text-brand-dark selection:bg-brand-primary selection:text-white">
       <LandingNavbar />
       <main>
         <HeroSection />
@@ -29,4 +29,3 @@ export function LandingPage() {
   );
 }
 export default LandingPage;
-

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { PageHeader } from '../../components/layout/PageHeader';
 import { Card } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { SkeletonLoader } from '../../components/ui/SkeletonLoader';
 import { RiskBadge } from '../../components/reviews/RiskBadge';
 import { SentimentBadge } from '../../components/reviews/SentimentBadge';
 import { RiskScoreGauge } from '../../components/reviews/RiskScoreGauge';
@@ -97,21 +99,17 @@ export function ReviewAnalyzer() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <PageHeader
         title="AI Review Analyzer"
         subtitle="Analyze review content and identify suspicious patterns, bot markers, and emotional dissonance in seconds."
         badge={
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-50 text-[#8B5CF6] border border-violet-200">
-            <Sparkles className="w-3.5 h-3.5" />
+          <Badge variant="ai" icon={Sparkles} size="md">
             Neural Heuristic Engine
-          </span>
+          </Badge>
         }
       />
 
-      {/* Main Workspace Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Reusable Review Input Form (7 Cols) */}
         <div className="lg:col-span-7">
           <ReviewInputForm
             text={text}
@@ -130,32 +128,35 @@ export function ReviewAnalyzer() {
           />
         </div>
 
-        {/* Right Column: Analysis Results Panel (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
-          {analysisResult ? (
-            <Card className="p-4 sm:p-6 border-slate-200">
+          {isAnalyzing ? (
+            <Card className="p-5 space-y-4">
+              <SkeletonLoader type="text" lines={2} />
+              <SkeletonLoader type="chart" height={160} />
+              <SkeletonLoader type="text" lines={3} />
+            </Card>
+          ) : analysisResult ? (
+            <Card className="p-4 sm:p-6">
               <div className="flex items-center justify-between pb-3 border-b border-brand-border mb-5">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] animate-pulse" />
-                  <h3 className="text-sm font-semibold text-brand-dark">
+                  <div className="w-2.5 h-2.5 rounded-full bg-brand-ai animate-pulse" />
+                  <h3 className="text-sm font-semibold font-display text-brand-dark">
                     Authenticity Diagnosis
                   </h3>
                 </div>
-                <span className="text-[11px] text-brand-muted flex items-center gap-1">
+                <span className="text-[11px] font-mono text-brand-subtle flex items-center gap-1">
                   <Clock className="w-3 h-3" />
                   Just now
                 </span>
               </div>
 
-              {/* Reusable Verdict Banner */}
               <VerdictBanner
                 verdict={analysisResult.verdict}
                 confidence={analysisResult.confidence}
                 className="mb-5"
               />
 
-              {/* Circular Gauge & Core Signals */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center p-4 bg-slate-50/70 rounded-xl border border-brand-border mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center p-4 bg-brand-bg rounded-xl border border-brand-border mb-5">
                 <RiskScoreGauge
                   score={analysisResult.fakeProbability}
                   size={120}
@@ -164,7 +165,7 @@ export function ReviewAnalyzer() {
 
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase font-semibold text-brand-muted block">
+                    <span className="text-[10px] uppercase font-semibold text-brand-subtle block">
                       Risk Level
                     </span>
                     <div className="mt-0.5">
@@ -173,7 +174,7 @@ export function ReviewAnalyzer() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase font-semibold text-brand-muted block">
+                    <span className="text-[10px] uppercase font-semibold text-brand-subtle block">
                       Detected Sentiment
                     </span>
                     <div className="mt-0.5">
@@ -182,23 +183,22 @@ export function ReviewAnalyzer() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase font-semibold text-brand-muted block">
+                    <span className="text-[10px] uppercase font-semibold text-brand-subtle block">
                       Syntactic Metrics
                     </span>
-                    <p className="text-[11px] text-brand-dark mt-0.5 font-medium">
+                    <p className="text-[11px] font-mono tabular-nums text-brand-dark mt-0.5 font-medium">
                       {analysisResult.metrics?.wordCount} words • {analysisResult.metrics?.capsRatio}% caps
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Granular Detection Signals */}
               <div>
                 <div className="flex items-center justify-between mb-2.5">
                   <span className="text-xs font-semibold text-brand-dark uppercase tracking-wider">
                     Detection Reasons & Signals
                   </span>
-                  <span className="text-[11px] text-brand-muted">
+                  <span className="text-[11px] font-mono text-brand-subtle">
                     {analysisResult.detectionReasons?.length || 0} signals identified
                   </span>
                 </div>
@@ -207,11 +207,11 @@ export function ReviewAnalyzer() {
             </Card>
           ) : (
             <Card className="p-12 text-center flex flex-col items-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3 border border-brand-border">
-                <Sparkles className="w-6 h-6 text-slate-400" />
+              <div className="w-12 h-12 rounded-xl bg-brand-surface flex items-center justify-center text-brand-subtle mb-3 border border-brand-border">
+                <Sparkles className="w-6 h-6" />
               </div>
-              <h4 className="text-sm font-semibold text-brand-dark">Awaiting Input</h4>
-              <p className="text-xs text-brand-muted max-w-xs mt-1">
+              <h4 className="text-sm font-semibold font-display text-brand-dark">Awaiting Input</h4>
+              <p className="text-xs text-brand-muted max-w-xs mt-1 leading-relaxed">
                 Enter review text on the left or select a sample preset to run the AI analysis engine.
               </p>
             </Card>

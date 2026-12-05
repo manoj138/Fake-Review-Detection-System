@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthLayout } from '../../components/auth/AuthLayout';
 import { AuthFormContainer } from '../../components/auth/AuthFormContainer';
-import { FormInput } from '../../components/auth/FormInput';
+import { EmailInput } from '../../components/forms';
 import { Button } from '../../components/ui/Button';
 import { useToast } from '../../hooks/useToast';
-import { ArrowLeft, Mail, CheckCircle2, Send } from 'lucide-react';
+import { ArrowLeft, Mail, Send } from 'lucide-react';
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -45,7 +45,7 @@ export function ForgotPassword() {
       >
         {isSubmitted ? (
           <div className="space-y-6 text-center py-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-emerald-50 text-brand-success border border-emerald-200 flex items-center justify-center mx-auto">
               <Mail className="w-7 h-7" />
             </div>
 
@@ -68,7 +68,7 @@ export function ForgotPassword() {
 
               <Link
                 to="/login"
-                className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#635BFF] hover:underline w-full py-2"
+                className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-brand-primary hover:underline w-full py-2"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Return to Sign In</span>
@@ -76,10 +76,9 @@ export function ForgotPassword() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <FormInput
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <EmailInput
               id="reset-email"
-              type="email"
               label="Registered Account Email"
               required
               placeholder="you@company.com"
@@ -119,4 +118,3 @@ export function ForgotPassword() {
   );
 }
 export default ForgotPassword;
-

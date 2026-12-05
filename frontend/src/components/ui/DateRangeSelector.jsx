@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 export function DateRangeSelector({
   value = '30d',
@@ -14,7 +15,10 @@ export function DateRangeSelector({
 
   return (
     <div
-      className={`inline-flex p-1 bg-white border border-brand-border rounded-lg shadow-2xs ${className}`}
+      className={cn(
+        'inline-flex p-1 bg-brand-card border border-brand-border rounded-lg shadow-subtle',
+        className
+      )}
       role="group"
       aria-label="Select date range"
     >
@@ -28,11 +32,13 @@ export function DateRangeSelector({
             key={key}
             type="button"
             onClick={() => onChange && onChange(key)}
-            className={`font-semibold rounded-md transition-all duration-150 ${sizeStyles[size]} ${
+            className={cn(
+              'font-semibold font-mono tabular-nums rounded-md transition-all duration-150 cursor-pointer',
+              sizeStyles[size],
               isActive
-                ? 'bg-[#635BFF] text-white shadow-xs'
-                : 'text-brand-muted hover:text-brand-dark hover:bg-slate-50'
-            }`}
+                ? 'bg-brand-primary text-white shadow-subtle'
+                : 'text-brand-muted hover:text-brand-dark hover:bg-brand-surface'
+            )}
           >
             {label}
           </button>
@@ -42,4 +48,3 @@ export function DateRangeSelector({
   );
 }
 export default DateRangeSelector;
-

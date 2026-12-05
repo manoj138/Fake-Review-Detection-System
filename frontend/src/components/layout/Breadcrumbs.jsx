@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Home } from 'lucide-react';
+import { cn } from '../../utils/cn';
 
 export function Breadcrumbs({
   items = [],
@@ -8,14 +9,18 @@ export function Breadcrumbs({
   className = '',
 }) {
   return (
-    <nav aria-label="Breadcrumb" className={`flex items-center text-xs text-brand-muted ${className}`}>
+    <nav
+      aria-label="Breadcrumb"
+      className={cn('flex items-center text-xs text-brand-muted', className)}
+    >
       <ol className="flex items-center gap-1.5 flex-wrap">
         {showHome && (
           <li>
             <Link
               to="/dashboard"
-              className="text-brand-muted hover:text-brand-dark transition-colors flex items-center"
+              className="text-brand-subtle hover:text-brand-dark transition-colors flex items-center"
               title="Dashboard Home"
+              aria-label="Dashboard Home"
             >
               <Home className="w-3.5 h-3.5" />
             </Link>
@@ -48,4 +53,3 @@ export function Breadcrumbs({
   );
 }
 export default Breadcrumbs;
-

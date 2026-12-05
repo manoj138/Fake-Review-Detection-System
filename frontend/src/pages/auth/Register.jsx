@@ -2,16 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../../components/auth/AuthLayout';
 import { AuthFormContainer } from '../../components/auth/AuthFormContainer';
-import { FormInput } from '../../components/auth/FormInput';
-import { PasswordInput } from '../../components/auth/PasswordInput';
 import { PasswordStrengthIndicator } from '../../components/auth/PasswordStrengthIndicator';
 import { SocialLoginButton } from '../../components/auth/SocialLoginButton';
 import { AuthDivider } from '../../components/auth/AuthDivider';
 import { AuthFooter } from '../../components/auth/AuthFooter';
+import { TextInput, EmailInput, PasswordInput, Checkbox } from '../../components/forms';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../hooks/useToast';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, User } from 'lucide-react';
 
 export function Register() {
   const [name, setName] = useState('');
@@ -69,7 +68,6 @@ export function Register() {
     if (!validate()) return;
 
     setIsLoading(true);
-
     setTimeout(() => {
       register(name, email, password);
       setIsLoading(false);
@@ -88,11 +86,12 @@ export function Register() {
 
         <AuthDivider text="Or register with email" />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <FormInput
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <TextInput
             id="name"
             label="Full Name"
             required
+            leftIcon={User}
             placeholder="Sarah Jenkins"
             value={name}
             onChange={(e) => {
@@ -102,9 +101,8 @@ export function Register() {
             error={errors.name}
           />
 
-          <FormInput
+          <EmailInput
             id="email"
-            type="email"
             label="Work Email Address"
             required
             placeholder="sarah@company.com"
@@ -120,6 +118,7 @@ export function Register() {
             <PasswordInput
               id="password"
               label="Create Password"
+              autoComplete="new-password"
               required
               placeholder="At least 8 characters"
               value={password}
@@ -135,6 +134,7 @@ export function Register() {
           <PasswordInput
             id="confirmPassword"
             label="Confirm Password"
+            autoComplete="new-password"
             required
             placeholder="Re-enter password"
             value={confirmPassword}
@@ -144,43 +144,39 @@ export function Register() {
                 setErrors({ ...errors, confirmPassword: null });
             }}
             error={errors.confirmPassword}
+            success={
+              confirmPassword && password && confirmPassword === password
+                ? 'Passwords match'
+                : undefined
+            }
           />
 
-          {/* Terms checkbox */}
-          <div>
-            <label className="flex items-start gap-2.5 text-xs cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={agreedTerms}
-                onChange={(e) => {
-                  setAgreedTerms(e.target.checked);
-                  if (errors.terms) setErrors({ ...errors, terms: null });
-                }}
-                className="mt-0.5 rounded border-brand-border text-[#635BFF] focus:ring-[#635BFF]"
-              />
-              <span className="text-brand-muted leading-tight">
+          <Checkbox
+            id="agreed-terms"
+            checked={agreedTerms}
+            onChange={(checked) => {
+              setAgreedTerms(checked);
+              if (errors.terms) setErrors({ ...errors, terms: null });
+            }}
+            error={errors.terms}
+            label={
+              <span className="text-brand-muted">
                 I agree to ReviewGuard's{' '}
-                <a href="#terms" className="text-[#635BFF] hover:underline font-medium">
+                <a href="#terms" className="text-brand-primary hover:underline font-medium">
                   Terms of Service
                 </a>{' '}
                 and{' '}
-                <a href="#privacy" className="text-[#635BFF] hover:underline font-medium">
+                <a href="#privacy" className="text-brand-primary hover:underline font-medium">
                   Privacy Policy
                 </a>
                 .
               </span>
-            </label>
-            {errors.terms && (
-              <p className="text-[11px] text-rose-600 font-medium mt-1">
-                {errors.terms}
-              </p>
-            )}
-          </div>
+            }
+          />
 
-          {/* Submit CTA */}
           <Button
             type="submit"
-            variant="ai"
+            variant="primary"
             size="lg"
             loading={isLoading}
             className="w-full mt-2"
@@ -190,13 +186,9 @@ export function Register() {
             Create ReviewGuard Account
           </Button>
 
-          {/* Login switch link */}
           <div className="text-center text-xs text-brand-muted pt-3 border-t border-brand-border mt-4">
             <span>Already have an account? </span>
-            <Link
-              to="/login"
-              className="text-[#635BFF] hover:underline font-semibold"
-            >
+            <Link to="/login" className="text-brand-primary hover:underline font-semibold">
               Sign in here
             </Link>
           </div>
@@ -208,4 +200,3 @@ export function Register() {
   );
 }
 export default Register;
-
